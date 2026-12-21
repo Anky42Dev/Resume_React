@@ -1,4 +1,3 @@
-import { useRef, useState } from 'react'
 import { profile } from '../data.js'
 
 const NAV = [
@@ -9,26 +8,6 @@ const NAV = [
 ]
 
 export default function Sidebar({ theme, onToggleTheme }) {
-  const [copied, setCopied] = useState(false)
-  const timer = useRef(null)
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email)
-    } catch {
-      // запасной вариант для старых браузеров
-      const ta = document.createElement('textarea')
-      ta.value = profile.email
-      document.body.appendChild(ta)
-      ta.select()
-      document.execCommand('copy')
-      document.body.removeChild(ta)
-    }
-    setCopied(true)
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => setCopied(false), 2000)
-  }
-
   return (
     <aside className="sidebar">
       <div className="sidebar-top">
@@ -65,21 +44,10 @@ export default function Sidebar({ theme, onToggleTheme }) {
 
       <ul className="contacts">
         <li>
-          <span className="contact-label mono">email</span>
-          <span className="contact-value">{profile.email}</span>
-          <button className="copy-btn" onClick={copyEmail}>
-            {copied ? 'скопировано ✓' : 'копировать'}
-          </button>
-        </li>
-        <li>
           <span className="contact-label mono">github</span>
           <a href={profile.github.url} target="_blank" rel="noreferrer">
             {profile.github.label}
           </a>
-        </li>
-        <li>
-          <span className="contact-label mono">место</span>
-          <span className="contact-value">{profile.location}</span>
         </li>
       </ul>
     </aside>

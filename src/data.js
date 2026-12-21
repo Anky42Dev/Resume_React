@@ -7,9 +7,9 @@ export const profile = {
   stack: 'Python / Java · базовый уровень',
   learning: 'сейчас изучаю компьютерные сети и кибербезопасность',
   status: 'ищу первую команду',
-  email: 'ajperiabakirova42@gmail.com',
+
   github: { label: 'github.com/Anky42Dev', url: 'https://github.com/Anky42Dev' },
-  location: 'Кыргызстан',
+
 }
 
 export const experience = [
@@ -77,7 +77,7 @@ export const projects = [
 
 export const education = [
   {
-    school: 'Кыргызско-Германский институт прикладной информатики',
+    school: 'Институт прикладной информатики',
     program: 'Программные технологии · 2 курс',
     years: '2024 — н.в.',
   },
